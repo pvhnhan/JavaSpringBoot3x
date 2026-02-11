@@ -1,0 +1,38 @@
+# Cấu hình CSDL: import từ configs/db.yml (có thể override theo profile / env)
+spring:
+  config:
+    import:
+      - classpath:configs/db.yml
+  application:
+    name: admin  
+
+server:
+  port: ${SERVER_PORT:8081}
+
+info:
+  app:
+    version: 1.0.0
+
+app:
+  swagger:
+    title: Admin Service API
+    description: Hệ thống quản trị
+    version: 1.0.0
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:*}
+    allowed-methods: ${CORS_ALLOWED_METHODS:GET,POST,PUT,DELETE,OPTIONS}
+    allowed-headers: ${CORS_ALLOWED_HEADERS:*}
+
+# Actuator: health, info, metrics
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    com.example.admin: INFO

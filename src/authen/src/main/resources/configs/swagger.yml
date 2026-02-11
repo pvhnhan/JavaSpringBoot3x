@@ -1,0 +1,21 @@
+# Swagger / OpenAPI config
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: ${SWAGGER_ENABLED:true}
+    operationsSorter: method
+    tagsSorter: alpha
+    try-it-out-enabled: true
+  show-actuator: false
+
+# Custom app swagger info (used by OpenApiConfig)
+app:
+  swagger:
+    title: Authen Service API
+    description: Authentication microservice - Login, Logout
+    version: 1.0.0
+    contact-name: Platform Team
+    contact-email: platform@example.com

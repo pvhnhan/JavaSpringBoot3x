@@ -1,0 +1,37 @@
+# Common config: server, app name, logging
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: authen
+
+# CORS (override qua env: CORS_ALLOWED_ORIGINS, ...)
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:*}
+    allowed-methods: ${CORS_ALLOWED_METHODS:GET,POST,PUT,DELETE,OPTIONS}
+    allowed-headers: ${CORS_ALLOWED_HEADERS:*}
+
+# Actuator: health, info, metrics (Health/Metrics middleware)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    export:
+      simple:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.example.authen: INFO
+    org.springframework.security: INFO
+    org.springframework.web: INFO

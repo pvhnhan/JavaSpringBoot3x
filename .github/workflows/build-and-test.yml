@@ -1,0 +1,31 @@
+# Reusable: build and test (Java Maven)
+name: Build and Test
+
+on:
+  workflow_call:
+    inputs:
+      java-version:
+        required: true
+        type: string
+        default: '17'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ inputs.java-version }}
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build (Maven)
+        run: mvn -B clean verify -DskipTests=false
+        working-directory: .
+
+      - name: Run tests
+        run: mvn test -B
+        working-directory: .

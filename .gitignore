@@ -1,0 +1,67 @@
+# Build
+target/
+build/
+out/
+*.jar
+*.war
+*.ear
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# Gradle (if ever used)
+.gradle/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+*.pem
+terraform.tfvars
+!terraform.tfvars.example
+
+# Local config
+application-local.yml
+application-local.properties
+
+# Test / coverage
+coverage/
+*.exec
+.nyc_output/
+
+# Docker
+.docker/
+
+# H2 file DB (profile dev: ./data/admindb, ./data/authendb)
+data/
+
+# Temp
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig

@@ -1,0 +1,26 @@
+# Production - override via env or AWS Parameter Store
+spring:
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+  h2:
+    console:
+      enabled: false
+
+logging:
+  level:
+    com.example.authen: WARN
+    org.springframework: WARN
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+app:
+  ratelimit:
+    enabled: true
+    capacity: 30
+    window-seconds: 60

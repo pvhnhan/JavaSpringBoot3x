@@ -1,0 +1,14 @@
+# Production - Admin module (override qua env / AWS Parameter Store)
+spring:
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+  h2:
+    console:
+      enabled: false
+
+logging:
+  level:
+    com.example.admin: WARN
+    org.springframework: WARN

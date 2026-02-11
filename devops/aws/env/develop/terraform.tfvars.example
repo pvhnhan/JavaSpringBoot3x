@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars and set values
+aws_region     = "ap-southeast-1"
+environment   = "develop"
+project_name  = "platform"
+
+# ECR
+ecr_repository_name = "authen"
+
+# ECS
+ecs_cluster_name    = "platform-develop"
+ecs_service_name    = "authen"
+container_port      = 8080
+desired_count       = 1
+cpu                 = 256
+memory              = 512
+
+# VPC (optional - leave blank to use default)
+# vpc_id = ""
+# private_subnet_ids = []

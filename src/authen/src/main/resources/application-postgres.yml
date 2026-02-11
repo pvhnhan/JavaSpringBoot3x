@@ -1,0 +1,17 @@
+# PostgreSQL - localhost:5432, user postgres, database JAVA_CMS
+# Chạy: mvn -pl src/authen spring-boot:run "-Dspring-boot.run.profiles=postgres"
+# Tạo database trước: psql -U postgres -c "CREATE DATABASE JAVA_CMS;"
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${DB_NAME:JAVA_CMS}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  h2:
+    console:
+      enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true

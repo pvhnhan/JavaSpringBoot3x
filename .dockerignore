@@ -1,0 +1,38 @@
+# Git
+.git
+.gitignore
+
+# Build output (we build inside Docker)
+**/target/
+**/build/
+**/out/
+
+# IDE
+.idea
+.vscode
+*.iml
+
+# Docs (optional: remove if you want docs in image)
+*.md
+!devops/**/*.md
+
+# DevOps (no need inside image)
+devops/aws
+devops/pipelines
+.github
+
+# Test
+**/*Test*.java
+**/test/
+**/tests/
+**/.mvn/wrapper/maven-wrapper.jar
+
+# Logs, local config
+*.log
+.env
+.env.*
+application-local.*
+
+# OS
+.DS_Store
+Thumbs.db

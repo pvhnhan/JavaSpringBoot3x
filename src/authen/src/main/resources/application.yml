@@ -1,0 +1,14 @@
+# Main entry - import configs from configs/ folder
+spring:
+  config:
+    import:
+      - classpath:configs/common.yml
+      - classpath:configs/db.yml
+      - classpath:configs/swagger.yml
+      - classpath:configs/ratelimit.yml
+
+# JWT (not in configs to keep secret config separate)
+app:
+  jwt:
+    secret: ${JWT_SECRET:default-secret-key-min-256-bits-for-hs256-please-change-in-production}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}

@@ -1,0 +1,16 @@
+# Develop - Admin module
+# H2 lưu file (./data/admindb) + ddl-auto update → dữ liệu giữ khi restart
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/admindb;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+
+logging:
+  level:
+    com.example.admin: DEBUG

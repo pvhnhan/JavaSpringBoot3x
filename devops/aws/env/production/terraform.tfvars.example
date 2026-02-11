@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars and set values
+aws_region     = "ap-southeast-1"
+environment   = "production"
+project_name  = "platform"
+
+# ECR
+ecr_repository_name = "authen"
+
+# ECS
+ecs_cluster_name    = "platform-production"
+ecs_service_name    = "authen"
+container_port      = 8080
+desired_count       = 2
+cpu                 = 512
+memory              = 1024

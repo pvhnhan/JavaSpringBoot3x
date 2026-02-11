@@ -1,0 +1,11 @@
+# Rate limit config - per client (IP or key)
+app:
+  ratelimit:
+    enabled: ${RATELIMIT_ENABLED:true}
+    # Số request tối đa trong khoảng window
+    capacity: ${RATELIMIT_CAPACITY:50}
+    # Thời gian window (giây) - refill mỗi window
+    window-seconds: ${RATELIMIT_WINDOW_SECONDS:60}
+    # Áp dụng cho các path (ant pattern), empty = tất cả
+    include-patterns: /api/**
+    exclude-patterns: /actuator/health,/v3/api-docs/**,/swagger-ui/**
