@@ -36,12 +36,13 @@ mvn -pl src/authen spring-boot:run -am "-Dspring-boot.run.profiles=postgres"
 **Admin (port 8081):**
 ```powershell
 mvn -pl src/admin spring-boot:run -am
-mvn -pl src/admin spring-boot:run -am "-Dspring-boot.run.profiles=dev"     # H2 console, show-sql
+mvn -pl src/admin spring-boot:run -am "-Dspring-boot.run.profiles=dev"     # H2, seeder (admin/Admin@123, dev/Dev@123)
 mvn -pl src/admin spring-boot:run -am "-Dspring-boot.run.profiles=postgres"
+mvn -pl src/admin spring-boot:run -am "-Dspring-boot.run.profiles=dev,postgres"   # PostgreSQL + seeder
 ```
 
-- **H2 (profile dev):** Lưu **file** `./data/admindb` (admin) hoặc `./data/authendb` (authen), **ddl-auto: update** → dữ liệu **giữ khi restart**. JDBC URL (admin): `jdbc:h2:file:./data/admindb`, user `sa`, password trống. Console: http://localhost:8081/h2-console (admin). Thư mục `data/` đã thêm vào `.gitignore`.
-- **PostgreSQL:** localhost:5432, user postgres, database **JAVA_CMS** (tạo trước: `psql -U postgres -c "CREATE DATABASE JAVA_CMS;"`). Mật khẩu: biến môi trường `DB_PASSWORD` (mặc định `postgres`).
+- **H2 (profile dev):** Lưu **file** `./data/admindb` (admin) hoặc `./data/authendb` (authen), **ddl-auto: update** → dữ liệu **giữ khi restart**. Seeder chạy khi profile **dev** active (user admin/Admin@123, dev/Dev@123; config; system info). JDBC URL (admin): `jdbc:h2:file:./data/admindb`, user `sa`, password trống. Console: http://localhost:8081/h2-console (admin). Thư mục `data/` đã thêm vào `.gitignore`.
+- **PostgreSQL:** localhost:5432, user postgres, database **JAVA_CMS** (tạo trước: `psql -U postgres -c "CREATE DATABASE JAVA_CMS;"`). Mật khẩu: biến môi trường `DB_PASSWORD` (mặc định `postgres`). **PostgreSQL + seeder:** dùng profile `dev,postgres` để vừa kết nối PostgreSQL vừa chạy seeder.
 
 ---
 

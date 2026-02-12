@@ -2,14 +2,14 @@ package com.example.admin.infrastructure.persistence.systeminfo;
 
 import com.example.admin.domain.model.SystemInfo;
 import com.example.admin.domain.port.out.SystemInfoRepositoryPort;
-import org.springframework.boot.ApplicationArguments;
-import org.springframework.boot.ApplicationRunner;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+/**
+ * Seeder entity SystemInfo: tạo bản ghi mặc định khi gọi {@link #seed()}.
+ * Chỉ chạm aggregate SystemInfo; được gọi bởi orchestrator (AdminDataLoader) khi profile dev.
+ */
 @Component
-@Order(1)
-public class SystemInfoDataLoader implements ApplicationRunner {
+public class SystemInfoDataLoader {
 
     private final SystemInfoRepositoryPort systemInfoRepository;
 
@@ -17,8 +17,8 @@ public class SystemInfoDataLoader implements ApplicationRunner {
         this.systemInfoRepository = systemInfoRepository;
     }
 
-    @Override
-    public void run(ApplicationArguments args) {
+    /** Gọi khi khởi động (từ orchestrator) để seed system info mặc định. Hoạt động với cả H2 và PostgreSQL. */
+    public void seed() {
         if (systemInfoRepository.find().isPresent()) return;
         systemInfoRepository.save(SystemInfo.builder()
                 .systemName("Platform")

@@ -1,4 +1,4 @@
-package com.example.admin.application.dto.userprofile;
+package com.example.admin.application.dto.user;
 
 import lombok.*;
 import java.time.Instant;
@@ -8,13 +8,14 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UserProfileDto {
+public class UserDto {
 
     private Long id;
     private String username;
     private String email;
     private Boolean active;
     private String role;
+    private Boolean changePassword;
     private Instant createdAt;
     private Instant updatedAt;
 }

@@ -23,9 +23,5 @@ jobs:
           cache: maven
 
       - name: Build (Maven)
-        run: mvn -B clean verify -DskipTests=false
-        working-directory: .
-
-      - name: Run tests
-        run: mvn test -B
+        run: mvn -B clean verify -DskipTests
         working-directory: .

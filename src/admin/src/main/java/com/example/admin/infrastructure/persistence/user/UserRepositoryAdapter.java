@@ -1,7 +1,7 @@
-package com.example.admin.infrastructure.persistence.userprofile;
+package com.example.admin.infrastructure.persistence.user;
 
-import com.example.admin.domain.model.UserProfile;
-import com.example.admin.domain.port.out.UserProfileRepositoryPort;
+import com.example.admin.domain.model.User;
+import com.example.admin.domain.port.out.UserRepositoryPort;
 import com.example.platform.common.service.AuditProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
@@ -11,24 +11,24 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Adapter - UserProfileRepositoryPort -> JPA.
+ * Adapter - UserRepositoryPort -> JPA.
  */
 @Component
-public class UserProfileRepositoryAdapter implements UserProfileRepositoryPort {
+public class UserRepositoryAdapter implements UserRepositoryPort {
 
-    private final JpaUserProfileRepository jpaRepository;
-    private final UserProfileMapper mapper;
+    private final JpaUserRepository jpaRepository;
+    private final UserMapper mapper;
     private final AuditProvider auditProvider;
 
     @Autowired
-    public UserProfileRepositoryAdapter(JpaUserProfileRepository jpaRepository, UserProfileMapper mapper, AuditProvider auditProvider) {
+    public UserRepositoryAdapter(JpaUserRepository jpaRepository, UserMapper mapper, AuditProvider auditProvider) {
         this.jpaRepository = jpaRepository;
         this.mapper = mapper;
         this.auditProvider = auditProvider;
     }
 
     @Override
-    public List<UserProfile> findAll(int page, int size) {
+    public List<User> findAll(int page, int size) {
         return jpaRepository.findAll(PageRequest.of(page, size))
                 .stream()
                 .map(mapper::toDomain)
@@ -36,22 +36,22 @@ public class UserProfileRepositoryAdapter implements UserProfileRepositoryPort {
     }
 
     @Override
-    public Optional<UserProfile> findById(Long id) {
+    public Optional<User> findById(Long id) {
         return jpaRepository.findById(id).map(mapper::toDomain);
     }
 
     @Override
-    public Optional<UserProfile> findByUsername(String username) {
+    public Optional<User> findByUsername(String username) {
         return jpaRepository.findByUsername(username).map(mapper::toDomain);
     }
 
     @Override
-    public UserProfile save(UserProfile user) {
-        UserProfileEntity entity = mapper.toEntity(user);
+    public User save(User user) {
+        UserEntity entity = mapper.toEntity(user);
         String username = auditProvider.currentUsername();
         if (entity.getId() == null) entity.setCreatedBy(username);
         entity.setUpdatedBy(username);
-        UserProfileEntity saved = jpaRepository.save(entity);
+        UserEntity saved = jpaRepository.save(entity);
         return mapper.toDomain(saved);
     }
 

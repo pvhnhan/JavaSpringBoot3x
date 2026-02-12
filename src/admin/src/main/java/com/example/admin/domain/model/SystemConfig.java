@@ -1,31 +1,22 @@
 package com.example.admin.domain.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
+import com.example.platform.common.domain.AbstractBaseDomain;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.time.Instant;
+import lombok.experimental.SuperBuilder;
 
 /**
- * Domain entity - cấu hình chung (key-value).
- * Audit: createdBy, createdAt, updatedBy, updatedAt; soft delete: deleted.
+ * Domain - cấu hình chung (key-value).
+ * Thuộc tính chung kế thừa AbstractBaseDomain.
  */
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
-@Builder
-public class SystemConfig {
+@SuperBuilder
+public class SystemConfig extends AbstractBaseDomain {
 
-    private Long id;
     private String configKey;
     private String configValue;
     private String description;
-    private String createdBy;
-    private Instant createdAt;
-    private String updatedBy;
-    private Instant updatedAt;
-    private boolean deleted;
 }

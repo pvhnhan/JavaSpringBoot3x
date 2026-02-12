@@ -2,6 +2,7 @@ package com.example.authen.api.controller;
 
 import com.example.authen.application.dto.auth.LoginRequest;
 import com.example.authen.application.dto.auth.LoginResponse;
+import com.example.authen.application.mapper.LoginResponseMapper;
 import com.example.authen.application.usecase.LoginUseCase;
 import com.example.authen.application.usecase.LogoutUseCase;
 import com.example.authen.domain.model.SessionToken;
@@ -24,10 +25,13 @@ public class AuthController {
 
     private final LoginUseCase loginUseCase;
     private final LogoutUseCase logoutUseCase;
+    private final LoginResponseMapper loginResponseMapper;
 
-    public AuthController(LoginUseCase loginUseCase, LogoutUseCase logoutUseCase) {
+    public AuthController(LoginUseCase loginUseCase, LogoutUseCase logoutUseCase,
+                          LoginResponseMapper loginResponseMapper) {
         this.loginUseCase = loginUseCase;
         this.logoutUseCase = logoutUseCase;
+        this.loginResponseMapper = loginResponseMapper;
     }
 
     @Operation(summary = "Đăng nhập", description = "Xác thực username/password và trả về JWT")
@@ -39,12 +43,7 @@ public class AuthController {
         if (session == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
-        LoginResponse response = LoginResponse.builder()
-                .token(session.getToken())
-                .username(session.getUsername())
-                .tokenType("Bearer")
-                .expiresAt(session.getExpiresAt())
-                .build();
+        LoginResponse response = loginResponseMapper.toDto(session);
         return ResponseEntity.ok(response);
     }
 

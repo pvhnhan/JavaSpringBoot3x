@@ -9,8 +9,8 @@ import lombok.Setter;
 import java.time.Instant;
 
 /**
- * Domain entity - User (aggregate root).
- * Audit: createdBy, createdAt, updatedBy, updatedAt; soft delete: isDeleted.
+ * Domain - User (aggregate root).
+ * Thuộc tính chung (id, audit, deleted) giữ trong class để tương thích MapStruct; module admin dùng AbstractBaseDomain.
  */
 @Getter
 @Setter

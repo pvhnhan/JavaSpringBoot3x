@@ -1,4 +1,4 @@
-package com.example.admin.application.dto.userprofile;
+package com.example.admin.application.dto.user;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -9,7 +9,7 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserProfileCreateUpdateRequest {
+public class UserCreateUpdateRequest {
 
     @NotBlank(message = "Username is required")
     @Size(max = 100)

@@ -15,9 +15,15 @@ spring:
   h2:
     console:
       enabled: ${H2_CONSOLE_ENABLED:false}
+  flyway:
+    # Schema đã có bảng (do JPA tạo trước) nhưng chưa có flyway_schema_history → tạo bảng history và baseline, rồi chạy migration còn lại.
+    baseline-on-migrate: true
+    # Baseline = 0 để V1, V2, ... (version > 0) vẫn được chạy; mặc định baseline=1 khiến V1 bị bỏ qua.
+    baseline-version: 0
   jpa:
     hibernate:
-      ddl-auto: ${JPA_DDL_AUTO:create-drop}
+      # update = Hibernate tự tạo/cập nhật schema theo entity. Flyway chỉ dùng cho migration đặc biệt (VD: xóa bảng cũ).
+      ddl-auto: ${JPA_DDL_AUTO:update}
     show-sql: ${JPA_SHOW_SQL:false}
     properties:
       hibernate:

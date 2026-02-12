@@ -1,5 +1,7 @@
 # Develop - Admin module
-# H2 lưu file (./data/admindb) + ddl-auto update → dữ liệu giữ khi restart
+# Mặc định: H2 file (./data/admindb). Schema theo JPA (ddl-auto: update); Flyway cho migration đặc biệt.
+# Seeder (UserDataLoader, SystemConfigDataLoader, SystemInfoDataLoader) chạy khi profile dev active.
+# Để dùng PostgreSQL với seeder: spring.profiles.active=dev,postgres (sẽ dùng DB postgres, seeder vẫn chạy).
 spring:
   datasource:
     url: jdbc:h2:file:./data/admindb;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE

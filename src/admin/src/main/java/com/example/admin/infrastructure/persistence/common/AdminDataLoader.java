@@ -1,46 +1,44 @@
 package com.example.admin.infrastructure.persistence.common;
 
-import com.example.admin.domain.model.SystemConfig;
-import com.example.admin.domain.model.UserProfile;
-import com.example.admin.domain.port.out.SystemConfigRepositoryPort;
-import com.example.admin.domain.port.out.UserProfileRepositoryPort;
+import com.example.admin.infrastructure.persistence.systemconfig.SystemConfigDataLoader;
+import com.example.admin.infrastructure.persistence.systeminfo.SystemInfoDataLoader;
+import com.example.admin.infrastructure.persistence.user.UserDataLoader;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 /**
- * Dữ liệu mẫu cho môi trường dev.
+ * Orchestrator: khi profile {@code dev} active, gọi lần lượt seed của từng entity DataLoader.
+ * <p>
+ * Mỗi entity có một DataLoader theo tên entity (UserDataLoader, SystemConfigDataLoader, SystemInfoDataLoader);
+ * file này là điểm vào duy nhất (ApplicationRunner) và gọi tất cả. Đặt trong {@code persistence.common}
+ * vì không gắn một aggregate cụ thể.
+ * <p>
+ * Chạy đúng với cả H2 (profile {@code dev}) và PostgreSQL (profile {@code dev,postgres}).
  */
 @Component
 @Profile("dev")
+@Order(1)
 public class AdminDataLoader implements ApplicationRunner {
 
-    private final UserProfileRepositoryPort userProfileRepository;
-    private final SystemConfigRepositoryPort configRepository;
+    private final UserDataLoader userDataLoader;
+    private final SystemConfigDataLoader systemConfigDataLoader;
+    private final SystemInfoDataLoader systemInfoDataLoader;
 
-    public AdminDataLoader(UserProfileRepositoryPort userProfileRepository,
-                           SystemConfigRepositoryPort configRepository) {
-        this.userProfileRepository = userProfileRepository;
-        this.configRepository = configRepository;
+    public AdminDataLoader(UserDataLoader userDataLoader,
+                           SystemConfigDataLoader systemConfigDataLoader,
+                           SystemInfoDataLoader systemInfoDataLoader) {
+        this.userDataLoader = userDataLoader;
+        this.systemConfigDataLoader = systemConfigDataLoader;
+        this.systemInfoDataLoader = systemInfoDataLoader;
     }
 
     @Override
     public void run(ApplicationArguments args) {
-        if (userProfileRepository.findByUsername("admin").isEmpty()) {
-            userProfileRepository.save(UserProfile.builder()
-                    .username("admin")
-                    .email("admin@example.com")
-                    .active(true)
-                    .role("ADMIN")
-                    .build());
-        }
-        if (configRepository.findByKey("app.name").isEmpty()) {
-            configRepository.save(SystemConfig.builder()
-                    .configKey("app.name")
-                    .configValue("Platform Admin")
-                    .description("Tên ứng dụng")
-                    .build());
-        }
+        userDataLoader.seed();
+        systemConfigDataLoader.seed();
+        systemInfoDataLoader.seed();
     }
 }

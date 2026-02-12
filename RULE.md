@@ -75,6 +75,14 @@ Phụ thuộc: API, Infrastructure → Application → Domain.
 
 - Mỗi entity một package: `infrastructure.persistence.<entity>/` (Entity, Jpa*Repository, *Mapper, *RepositoryAdapter). Persistence common chỉ DataLoader. Đặt tên: XxxEntity, JpaXxxRepository, XxxMapper, XxxRepositoryAdapter.
 
+### 8.5. DataLoader / Seeder (Spring Boot 3.x)
+
+- **Quy ước:** Mỗi entity cần seed có **một file** đặt tên theo entity: `XxxDataLoader` (vd. `UserDataLoader`, `SystemConfigDataLoader`, `SystemInfoDataLoader`), đặt trong `infrastructure.persistence.<entity>/`. Mỗi loader expose method `seed()` (không implement ApplicationRunner). **Một file orchestrator** duy nhất (vd. `AdminDataLoader`) trong `persistence/common` implement `ApplicationRunner`, `@Profile("dev")`, và gọi lần lượt tất cả entity DataLoader (userDataLoader.seed(), systemConfigDataLoader.seed(), …).
+- **Đặt tên:** Entity loader = `<Entity>DataLoader`; orchestrator = `<Module>DataLoader` (vd. AdminDataLoader cho module admin).
+- **Vị trí package:** Entity loader trong `persistence.<entity>/`; orchestrator trong `persistence/common`.
+- **DB:** Seeder dùng port (repository), không phụ thuộc H2/PostgreSQL. Profile `dev` = chạy seeder; với H2 dùng `dev`, với PostgreSQL dùng `dev,postgres` (application-postgres override datasource, seeder vẫn chạy).
+- **Spring Boot 3.x:** Orchestrator dùng `ApplicationRunner`, `@Order(...)`; mật khẩu dùng `PasswordEncoder` (BCrypt) từ Spring Security 6.
+
 ### 8.4. DTO – tổ chức code
 
 - `application.dto` theo đối tượng: package con `<feature>/` (vd. userprofile/, auth/). DTO dùng chung (phân trang, lỗi) từ common. API mới → tạo package con tương ứng.

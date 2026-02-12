@@ -1,29 +1,20 @@
 package com.example.admin.domain.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
+import com.example.platform.common.domain.AbstractBaseDomain;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.time.Instant;
+import lombok.experimental.SuperBuilder;
 
 /**
- * Domain entity - thông tin hệ thống: tên, hiển thị, slogan, logo, website, API, liên hệ, meta SEO.
- * Audit: createdBy, createdAt, updatedBy, updatedAt; soft delete: deleted.
+ * Domain - thông tin hệ thống: tên, hiển thị, slogan, logo, website, API, liên hệ, meta SEO.
+ * Thuộc tính chung kế thừa AbstractBaseDomain.
  */
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
-@Builder
-public class SystemInfo {
-
-    private Long id;
-    private String createdBy;
-    private Instant createdAt;
-    private String updatedBy;
-    private boolean deleted;
+@SuperBuilder
+public class SystemInfo extends AbstractBaseDomain {
 
     /** Tên hệ thống */
     private String systemName;
@@ -56,6 +47,4 @@ public class SystemInfo {
     private String metaTwitterTitle;
     private String metaTwitterDescription;
     private String metaTwitterImage;
-
-    private Instant updatedAt;
 }
